@@ -1,0 +1,36 @@
+{
+  "type": "page",
+  "title": "Mixer 2",
+  "version": "1.0.0",
+  "state": { "initial": { "d": { "status": "waiting for the controller", "alert": false, "unreset": "", "log": [], "source": "" } } },
+  "onInit": { "type": "resource", "action": "subscribe", "uri": "bakery://floor/mixer-2", "binding": "d" },
+  "content": {
+    "type": "center",
+    "child": {
+      "type": "linear", "direction": "vertical", "alignment": "center", "spacing": 12,
+      "children": [
+        { "type": "text", "text": "OLD MILL BAKERY · DOUGH MIXER 2",
+          "style": { "fontSize": 13, "color": "#64748b", "letterSpacing": 2.0 } },
+        { "type": "text", "text": "{{d.status}}",
+          "style": { "fontSize": 30, "fontWeight": "bold", "color": "{{d.alert ? theme.color.error : theme.color.primary}}" } },
+        { "type": "text", "text": "{{d.unreset}}", "style": { "fontSize": 14, "color": "#475569" } },
+        { "type": "linear", "direction": "horizontal", "spacing": 10, "children": [
+          { "type": "button", "label": "Start mixer",
+            "onTap": { "type": "tool", "tool": "mx.start", "params": {} } },
+          { "type": "button", "label": "Reset",
+            "onTap": { "type": "tool", "tool": "mx.reset", "params": {} } },
+          { "type": "button", "label": "Stand-in: press the emergency stop",
+            "onTap": { "type": "tool", "tool": "mx.press", "params": {} } },
+          { "type": "button", "label": "Stand-in: twist it back out",
+            "onTap": { "type": "tool", "tool": "mx.release", "params": {} } }
+        ] },
+        { "type": "box", "width": 640,
+          "child": { "type": "list", "items": "{{d.log}}", "shrinkWrap": true, "spacing": 4,
+            "itemTemplate": { "type": "text", "text": "{{item.line}}", "style": { "fontSize": 14, "color": "#475569" } } } },
+        { "type": "text", "text": "Releasing the emergency stop never restarts the mixer · the controller wants a reset, then a start",
+          "style": { "fontSize": 13, "color": "#64748b" } },
+        { "type": "text", "text": "{{d.source}}", "style": { "fontSize": 13, "color": "#64748b" } }
+      ]
+    }
+  }
+}

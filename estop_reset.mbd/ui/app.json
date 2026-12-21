@@ -1,0 +1,9 @@
+{
+  "type": "application",
+  "title": "Estop Reset",
+  "version": "1.0.0",
+  "initialRoute": "/",
+  "routes": {
+    "/": "ui://pages/mixer"
+  }
+}

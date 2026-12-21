@@ -1,0 +1,13 @@
+name: mixer_server
+description: "After an emergency stop the mixer's controller stays stopped when the button is released: it starts again only after a reset and then a start, refuses a reset while the button is still pressed, and says which step is missing."
+version: 1.0.0
+publish_to: 'none'
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  mcp_server: ^3.0.0
+
+dev_dependencies:
+  lints: ^3.0.0
